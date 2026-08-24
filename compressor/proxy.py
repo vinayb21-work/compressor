@@ -61,7 +61,7 @@ def _openai_base() -> str:
 
 async def _build_anthropic_headers(request: Request) -> dict[str, str]:
     """Headers for forwarding to Anthropic, injecting API key if needed."""
-    skip = {"host", "content-length", "transfer-encoding"}
+    skip = {"host", "content-length", "transfer-encoding", "accept-encoding"}
     headers = {k.lower(): v for k, v in request.headers.items() if k.lower() not in skip}
     if "x-api-key" not in headers:
         api_key = os.environ.get("ANTHROPIC_API_KEY", "")
@@ -72,7 +72,7 @@ async def _build_anthropic_headers(request: Request) -> dict[str, str]:
 
 async def _build_openai_headers(request: Request) -> dict[str, str]:
     """Headers for forwarding to OpenAI-compatible endpoint."""
-    skip = {"host", "content-length", "transfer-encoding"}
+    skip = {"host", "content-length", "transfer-encoding", "accept-encoding"}
     headers = {k.lower(): v for k, v in request.headers.items() if k.lower() not in skip}
     if "authorization" not in headers:
         api_key = os.environ.get("OPENAI_API_KEY", "")
